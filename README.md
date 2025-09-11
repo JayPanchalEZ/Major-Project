@@ -50,10 +50,10 @@ Follow these steps to run the frontend:
 
 ```sh
 # Step 1: Clone the repository using the project's Git URL.
-git clone https://github.com/Hardpansara/Network-security-toolkit.git
+git clone https://github.com/AryanP107/CipherNet.git
 
 # Step 2: Navigate to the project directory.
-cd Network-security-toolkit
+cd CipherNet
 
 # Step 3: Install the necessary dependencies.
 npm i
