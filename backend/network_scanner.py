@@ -17,12 +17,12 @@ import json
 import csv
 import io
 
-# Apply nest_asyncio to fix event loop issues
+
 nest_asyncio.apply()
 
 app = Flask(__name__)
 
-# Add CORS support
+
 @app.after_request
 def add_cors_headers(response):
     response.headers['Access-Control-Allow-Origin'] = '*'
@@ -30,16 +30,16 @@ def add_cors_headers(response):
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE'
     return response
 
-# Streaming-related ports
+
 STREAMING_PORTS = {554: "RTSP", 1935: "RTMP", 8080: "HTTP-Alt", 8000: "HTTP-Alt", 
                    443: "HTTPS", 80: "HTTP", 3478: "STUN", 5349: "TURN", 
                    5000: "AirPlay", 5060: "SIP", 5061: "SIP-TLS", 16384: "RTP", 
                    32767: "RTP", 1900: "UPnP", 2869: "DLNA"}
 
-# General ports for scanning
+
 GENERAL_PORTS = "20,21,22,23,25,80,139,443,445,554,587,8000,8080,8888"
 
-# Store scan history (you might want to use a database in production)
+# Store scan history 
 scan_history = []
 
 def create_db():
@@ -377,11 +377,11 @@ def handle_hosts():
         return jsonify({
             "current_ip": local_ip,
             "network_range": get_network_range(local_ip),
-            "devices": devices if devices else []  # Always return array
+            "devices": devices if devices else []  
         })
         
     except Exception as e:
-        return jsonify({  # Return empty devices array on error
+        return jsonify({  
             "error": str(e),
             "devices": []
         }), 500
@@ -392,7 +392,7 @@ def handle_hosts():
 def show_devices():
     return jsonify(view_devices())
 
-# Add a new endpoint to get latest scan data
+
 @app.route('/latest-scan')
 def get_latest_scan():
     with sqlite3.connect('network_devices.db') as conn:
@@ -429,7 +429,7 @@ def upload_scan_data():
     try:
         file = request.files['file']
         if file and file.filename.endswith('.json'):
-            # Read the JSON file
+
             scan_data = json.loads(file.read())
             return jsonify({'success': True, 'data': scan_data})
         else:
@@ -446,10 +446,9 @@ def download_history_csv():
     si = io.StringIO()
     cw = csv.writer(si)
     
-    # Write headers
+    
     cw.writerow(['Date', 'Time', 'Total Devices', 'Active Devices', 'Open Ports', 'Security Score'])
     
-    # Write scan history data
     for scan in scan_history:
         scan_time = datetime.strptime(scan['timestamp'], '%Y-%m-%d %H:%M:%S')
         cw.writerow([
